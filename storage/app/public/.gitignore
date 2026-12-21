@@ -1,0 +1,8 @@
+*
+!.gitignore
+
+!berita/
+berita/*
+!berita/berita-kesehatan.webp
+!berita/berita-pemberdayaan.webp
+!berita/berita-pendidikan.webp
