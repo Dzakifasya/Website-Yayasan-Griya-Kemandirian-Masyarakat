@@ -6,6 +6,8 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\ProfilYayasanController;
 use App\Http\Controllers\PublikasiController;
+use App\Http\Controllers\Auth\PengelolaLoginController;
+use App\Http\Controllers\PengelolaKontenController;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,3 +53,52 @@ Route::get('/kontak', function () {
 // Detail Berita
 Route::get('/publikasi/berita/{slug}', [PublikasiController::class, 'showBerita'])
     ->name('publikasi.berita.show');
+
+
+
+// ==========================================
+// LOGIN DAN DASHBOARD PENGELOLA
+// ==========================================
+
+Route::get('/pengelola/login', [PengelolaLoginController::class, 'showLogin'])
+    ->name('pengelola.login');
+
+Route::post('/pengelola/login', [PengelolaLoginController::class, 'login'])
+    ->name('pengelola.login.process');
+
+Route::middleware('auth')->prefix('pengelola')->group(function () {
+
+    // Dashboard
+    Route::get('/dashboard', function () {
+        return view('pengelola.dashboard');
+    })->name('pengelola.dashboard');
+
+    // Daftar konten
+    Route::get('/konten', [PengelolaKontenController::class, 'index'])
+        ->name('pengelola.konten.index');
+
+    // Form tambah konten
+    Route::get('/konten/tambah', [PengelolaKontenController::class, 'create'])
+        ->name('pengelola.konten.create');
+
+    // Simpan konten baru
+    Route::post('/konten', [PengelolaKontenController::class, 'store'])
+        ->name('pengelola.konten.store');
+
+    // Form edit konten
+    Route::get('/konten/{jenis}/{id}/edit', [PengelolaKontenController::class, 'edit'])
+        ->name('pengelola.konten.edit');
+
+    // Simpan perubahan
+    Route::put('/konten/{jenis}/{id}', [PengelolaKontenController::class, 'update'])
+        ->name('pengelola.konten.update');
+
+    // Hapus konten
+    Route::delete('/konten/{jenis}/{id}', [PengelolaKontenController::class, 'destroy'])
+        ->name('pengelola.konten.destroy');
+
+    // Logout
+    Route::post('/logout', [PengelolaLoginController::class, 'logout'])
+        ->name('pengelola.logout');
+
+});

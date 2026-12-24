@@ -2177,7 +2177,7 @@ a.contact-card:hover {
     .profile-intro__content p {
         font-size: 15px;
     }
-    
+
     .profile-section,
     .profile-vision {
         padding: 58px 0;
@@ -2521,4 +2521,872 @@ a.contact-card:hover {
     *::after {
         transition: none !important;
     }
+}
+
+/* =========================================
+   HALAMAN LOGIN PENGELOLA
+========================================= */
+
+.pengelola-login {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+}
+
+/* PANEL KIRI */
+
+.login-intro {
+    background: #fff3f2;
+    padding: 70px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+}
+
+.login-intro-content {
+    max-width: 480px;
+    margin: auto;
+}
+
+.login-logo {
+    width: 105px;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 55px;
+}
+
+.login-label {
+    display: inline-block;
+    color: #d71920;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.login-intro h1 {
+    color: #17262e;
+    font-size: clamp(35px, 4vw, 54px);
+    line-height: 1.15;
+    margin: 0 0 22px;
+    font-weight: 800;
+}
+
+.login-intro p {
+    color: #667078;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 420px;
+}
+
+.login-intro-footer {
+    color: #899096;
+    font-size: 12px;
+}
+
+/* PANEL KANAN */
+
+.login-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 10%;
+    background: #fff;
+}
+
+.login-form-content {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-back {
+    display: inline-block;
+    color: #687078;
+    font-size: 13px;
+    text-decoration: none;
+    margin-bottom: 65px;
+    transition: color 0.2s ease;
+}
+
+.login-back:hover {
+    color: #d71920;
+}
+
+.login-heading {
+    margin-bottom: 35px;
+}
+
+.login-heading h2 {
+    color: #17262e;
+    font-size: 34px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.login-heading p {
+    color: #7b8389;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* FORM LOGIN */
+
+.login-field {
+    margin-bottom: 22px;
+}
+
+.login-field label {
+    display: block;
+    color: #26343b;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.login-field input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid #e1e4e6;
+    border-radius: 8px;
+    background: #fff;
+    color: #17262e;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-field input:focus {
+    border-color: #d71920;
+    box-shadow: 0 0 0 3px rgba(215, 25, 32, 0.08);
+}
+
+.login-field input::placeholder {
+    color: #a6adb2;
+}
+
+/* TOMBOL MASUK */
+
+.login-submit {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 8px;
+    background: #d71920;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.login-submit:hover {
+    background: #b9151b;
+    transform: translateY(-1px);
+}
+
+/* PESAN LOGIN */
+
+.login-alert {
+    padding: 12px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.login-alert.error {
+    color: #a71920;
+    background: #fff0f0;
+    border: 1px solid #f5cccc;
+}
+
+.login-alert.success {
+    color: #216b4d;
+    background: #edfaf3;
+    border: 1px solid #c9ead8;
+}
+
+.login-note {
+    margin-top: 25px;
+    color: #969da2;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .pengelola-login {
+        grid-template-columns: 1fr;
+    }
+
+    .login-intro {
+        min-height: auto;
+        padding: 40px 25px;
+    }
+
+    .login-intro-content {
+        margin: 0;
+    }
+
+    .login-logo {
+        width: 80px;
+        margin-bottom: 30px;
+    }
+
+    .login-intro h1 {
+        font-size: 34px;
+    }
+
+    .login-intro p {
+        font-size: 14px;
+    }
+
+    .login-intro-footer {
+        margin-top: 35px;
+    }
+
+    .login-form-panel {
+        padding: 40px 25px 55px;
+    }
+
+    .login-back {
+        margin-bottom: 40px;
+    }
+
+    .login-heading h2 {
+        font-size: 29px;
+    }
+}
+
+
+/* =========================================
+   DASHBOARD PENGELOLA GKM
+========================================= */
+
+.admin-dashboard {
+    min-height: 100vh;
+    display: flex;
+    background: #f8f8f6;
+    color: #17262e;
+    font-family: inherit;
+}
+
+/* SIDEBAR */
+
+.admin-sidebar {
+    width: 220px;
+    min-width: 220px;
+    min-height: 100vh;
+    background: #17262e;
+    color: #fff;
+    padding: 35px 20px 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-brand {
+    margin-bottom: 35px;
+}
+
+.admin-brand h2 {
+    color: #fff;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: 0.3px;
+}
+
+.admin-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-navigation a,
+.admin-sidebar-bottom a,
+.admin-sidebar-bottom button {
+    display: block;
+    padding: 13px 0;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 650;
+    transition: color 0.2s ease;
+}
+
+.admin-navigation a:hover,
+.admin-navigation a.active,
+.admin-sidebar-bottom a:hover,
+.admin-sidebar-bottom button:hover {
+    color: #ffb9b9;
+}
+
+.admin-sidebar-bottom {
+    margin-top: auto;
+}
+
+.admin-sidebar-bottom form {
+    margin: 0;
+}
+
+.admin-sidebar-bottom button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    width: 100%;
+}
+
+/* AREA UTAMA */
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 35px;
+}
+
+.admin-breadcrumb {
+    color: #687078;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+    margin-bottom: 28px;
+}
+
+.admin-heading {
+    margin-bottom: 28px;
+}
+
+.admin-heading h1 {
+    color: #17262e;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.admin-heading p {
+    color: #70787c;
+    font-size: 17px;
+    margin: 0;
+}
+
+/* KARTU RINGKASAN */
+
+.admin-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 885px;
+}
+
+.admin-stat-card {
+    min-height: 159px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e7e7e5;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.admin-stat-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff3f2;
+    color: #d71920;
+    border-radius: 10px;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.admin-stat-card h2 {
+    color: #252f33;
+    font-size: 19px;
+    font-weight: 750;
+    margin: 0 0 28px;
+}
+
+.admin-stat-card p {
+    color: #777e81;
+    font-size: 13px;
+    margin: auto 0 0;
+}
+
+/* TOMBOL AKSI */
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 50px;
+}
+
+.admin-button-primary,
+.admin-button-outline {
+    width: 185px;
+    min-height: 42px;
+    padding: 11px 18px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 750;
+    transition: all 0.2s ease;
+}
+
+.admin-button-primary {
+    color: #fff;
+    background: #d71920;
+    border: 1px solid #d71920;
+}
+
+.admin-button-primary:hover {
+    background: #b9151b;
+}
+
+.admin-button-outline {
+    color: #d71920;
+    background: #fff;
+    border: 1px solid #d71920;
+}
+
+.admin-button-outline:hover {
+    color: #fff;
+    background: #d71920;
+}
+
+/* CATATAN */
+
+.admin-notice {
+    margin-top: 30px;
+    color: #747c80;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .admin-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-dashboard {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .admin-brand {
+        margin-bottom: 15px;
+    }
+
+    .admin-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 15px;
+    }
+
+    .admin-navigation a,
+    .admin-sidebar-bottom a,
+    .admin-sidebar-bottom button {
+        font-size: 12px;
+        padding: 10px 0;
+    }
+
+    .admin-sidebar-bottom {
+        margin-top: 10px;
+    }
+
+    .admin-main {
+        padding: 25px 20px;
+    }
+
+    .admin-heading h1 {
+        font-size: 28px;
+    }
+
+    .admin-heading p {
+        font-size: 15px;
+    }
+
+    .admin-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-stat-card {
+        min-height: 145px;
+    }
+
+    .admin-actions {
+        margin-top: 30px;
+    }
+
+    .admin-button-primary,
+    .admin-button-outline {
+        width: 100%;
+    }
+
+    .admin-notice {
+        font-size: 14px;
+    }
+}
+
+
+
+/* =========================================
+   HALAMAN KELOLA KONTEN
+========================================= */
+
+.admin-content-table {
+    width: 100%;
+    margin-top: 28px;
+    background: #ffffff;
+    border: 1px solid #e7e7e5;
+    border-radius: 12px;
+    padding: 10px 20px;
+    overflow: hidden;
+}
+
+.admin-table-heading {
+    padding: 12px 0 18px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.admin-table-heading h2 {
+    margin: 0;
+    color: #17262e;
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.admin-table-heading p {
+    margin: 6px 0 0;
+    color: #777e81;
+    font-size: 13px;
+}
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.admin-table-wrapper th,
+.admin-table-wrapper td {
+    padding: 22px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e8e8e8;
+    font-size: 14px;
+}
+
+.admin-table-wrapper th {
+    color: #17262e;
+    font-weight: 750;
+    background: #fff;
+}
+
+.admin-table-wrapper td {
+    color: #626a6e;
+}
+
+.admin-table-wrapper td:nth-child(2) {
+    color: #17262e;
+    font-weight: 650;
+}
+
+.admin-table-wrapper tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.admin-status.pending {
+    color: #946200;
+    background: #fff4d6;
+}
+
+.admin-status.approved {
+    color: #28745f;
+    background: #e5f4ed;
+}
+
+.admin-action-text {
+    display: inline-block;
+    margin-right: 22px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #d71920;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-action-text:hover {
+    color: #a80f16;
+    text-decoration: underline;
+}
+
+.admin-empty-row {
+    padding: 35px 15px !important;
+    text-align: center !important;
+    color: #777 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    background: #fff;
+}
+
+.admin-alert-success {
+    margin: 0 0 20px;
+    padding: 13px 16px;
+    border: 1px solid #b7dfc9;
+    border-radius: 8px;
+    background: #eaf7ef;
+    color: #28745f;
+    font-size: 14px;
+}
+
+/* RESPONSIVE KELOLA KONTEN */
+
+@media (max-width: 768px) {
+    .admin-content-table {
+        margin-top: 20px;
+        padding: 8px 14px;
+    }
+
+    .admin-table-wrapper th,
+    .admin-table-wrapper td {
+        padding: 16px 10px;
+    }
+
+    .admin-action-text {
+        margin-right: 12px;
+    }
+}
+
+
+/* HEADER HALAMAN KELOLA KONTEN */
+
+.admin-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.admin-page-header .admin-heading {
+    margin: 0;
+}
+
+.admin-page-header .admin-heading h1 {
+    margin: 0;
+}
+
+.admin-page-header .admin-button-primary {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.admin-page-header + .admin-alert-success {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+    .admin-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .admin-page-header .admin-button-primary {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   HALAMAN TAMBAH KONTEN
+========================================= */
+
+.admin-form {
+    width: 100%;
+}
+
+.admin-form-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e7e7e5;
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 25px;
+}
+
+.admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 24px;
+}
+
+.admin-form-group:last-child {
+    margin-bottom: 0;
+}
+
+.admin-form-group label {
+    color: #17262e;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-form-group input,
+.admin-form-group select,
+.admin-form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dededb;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #17262e;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus,
+.admin-form-group textarea:focus {
+    border-color: #d71920;
+}
+
+.admin-form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+}
+
+.admin-form-group input[type="file"] {
+    padding: 10px;
+    background: #fafafa;
+}
+
+.admin-form-group small {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.admin-dynamic-fields {
+    display: none;
+}
+
+.admin-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.admin-form-actions .admin-button-primary,
+.admin-form-actions .admin-button-outline {
+    min-width: 145px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-alert-error {
+    margin-top: 20px;
+    padding: 15px 18px;
+    border: 1px solid #f0caca;
+    border-radius: 8px;
+    background: #fff3f2;
+    color: #a51b20;
+    font-size: 13px;
+}
+
+.admin-alert-error ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+@media (max-width: 768px) {
+    .admin-form-card {
+        padding: 22px 18px;
+    }
+
+    .admin-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-form-actions .admin-button-primary,
+    .admin-form-actions .admin-button-outline {
+        width: 100%;
+    }
+}
+
+
+/* POSISI TOMBOL KELUAR SIDEBAR CMS */
+.admin-sidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.admin-logout-form {
+    margin-top: auto;
+    width: 100%;
+}
+
+.admin-logout {
+    display: block;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
 }
