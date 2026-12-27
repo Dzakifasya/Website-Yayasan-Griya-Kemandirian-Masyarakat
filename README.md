@@ -1,256 +1,121 @@
-# Website Yayasan Griya Kemandirian Masyarakat
+ <p align="center">
+  <img src="public/images/logo-gkm.webp" width="190" alt="Logo Yayasan Griya Kemandirian Masyarakat">
+</p>
+
+<h1 align="center">Website Yayasan Griya Kemandirian Masyarakat</h1>
 
 <p align="center">
-  <strong>Website Resmi Yayasan Griya Kemandirian Masyarakat (GKM)</strong>
+  <strong>Official Website</strong>
   <br>
-  Platform informasi digital untuk memperkenalkan yayasan, program pemberdayaan, publikasi kegiatan, dan membuka peluang kemitraan.
+  Media informasi, publikasi, dan komunikasi digital Yayasan Griya Kemandirian Masyarakat.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
-  <img src="https://img.shields.io/badge/PHP-8.3+-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
-  <img src="https://img.shields.io/badge/Database-MySQL%2FMariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="Database">
-  <img src="https://img.shields.io/badge/Status-Development-blue?style=for-the-badge" alt="Development">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13">
+  <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.3+">
+  <img src="https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
 </p>
 
 ---
 
-## Tentang Project
+## Tentang Website
 
-**Website Yayasan Griya Kemandirian Masyarakat (GKM)** merupakan aplikasi berbasis web yang dikembangkan untuk menyediakan pusat informasi digital mengenai profil, program, kegiatan, dan aktivitas yayasan.
+Website Yayasan Griya Kemandirian Masyarakat merupakan platform digital yang dikembangkan sebagai sarana penyampaian informasi dan komunikasi antara yayasan dengan masyarakat.
 
-Website ini dirancang agar masyarakat dapat memperoleh informasi dengan mudah, mengenal program-program yayasan, membaca publikasi kegiatan, serta mengakses informasi kemitraan dan kontak.
+Website ini dirancang untuk memperkenalkan profil yayasan, menyampaikan informasi program dan kegiatan, mempublikasikan berbagai informasi, serta memberikan akses kepada masyarakat untuk mengenal lebih jauh kegiatan dan kontribusi yayasan.
 
-Selain halaman publik, website ini dilengkapi dengan halaman pengelola yang memungkinkan administrator mengelola konten website melalui dashboard.
+Selain halaman yang dapat diakses oleh masyarakat, website ini dilengkapi dengan dashboard administrator untuk mendukung pengelolaan informasi dan konten secara terpusat.
 
-## Fitur Utama
+## Tujuan Pengembangan
 
-### 🌐 Halaman Publik
+Pengembangan website ini memiliki beberapa tujuan, yaitu:
+
+- Memperluas jangkauan informasi mengenai Yayasan Griya Kemandirian Masyarakat.
+- Memperkenalkan profil, visi, misi, dan program yayasan kepada masyarakat.
+- Menyediakan media publikasi kegiatan dan dokumentasi yayasan.
+- Mempermudah masyarakat memperoleh informasi mengenai yayasan.
+- Mendukung pengelolaan konten dan informasi melalui dashboard administrator.
+- Meningkatkan pemanfaatan teknologi digital dalam penyampaian informasi yayasan.
+
+## Fitur Website
+
+### Halaman Publik
 
 | Fitur | Deskripsi |
 |---|---|
-| Beranda | Menampilkan informasi utama dan pengenalan yayasan. |
-| Profil Yayasan | Menyajikan informasi mengenai profil dan identitas yayasan. |
-| Program | Menampilkan katalog program dan detail program yayasan. |
-| Publikasi | Menampilkan berita, artikel, dan informasi kegiatan yayasan. |
-| Kemitraan | Menyediakan informasi dan formulir pengajuan kerja sama. |
-| Kontak | Menampilkan informasi kontak yayasan. |
+| Beranda | Menampilkan informasi utama dan gambaran umum yayasan. |
+| Profil Yayasan | Menyajikan informasi identitas dan profil yayasan. |
+| Program | Menampilkan informasi program dan kegiatan yayasan. |
+| Publikasi | Menyediakan berita, artikel, dan informasi kegiatan. |
+| Galeri | Menampilkan dokumentasi foto kegiatan yayasan. |
+| Kemitraan | Menyajikan informasi kerja sama dan kemitraan. |
+| Donasi | Menampilkan informasi dukungan dan donasi. |
+| Kontak | Menyediakan informasi alamat dan kontak yayasan. |
 
-### 🔐 Dashboard Pengelola
+### Dashboard Administrator
 
-| Fitur | Deskripsi |
+Dashboard administrator merupakan bagian pengelolaan internal website yang digunakan untuk memperbarui dan mengelola konten.
+
+Fitur pengelolaannya meliputi:
+
+- Autentikasi administrator.
+- Dashboard pengelolaan.
+- Pengelolaan profil yayasan.
+- Pengelolaan program.
+- Pengelolaan publikasi dan berita.
+- Pengelolaan galeri dokumentasi.
+- Pengelolaan informasi kemitraan.
+- Pengelolaan informasi kontak.
+- Pengelolaan informasi donasi.
+
+## Teknologi Pengembangan
+
+Website ini dikembangkan dengan memanfaatkan beberapa teknologi berikut:
+
+| Teknologi | Peran |
 |---|---|
-| Login Pengelola | Autentikasi untuk mengakses halaman pengelolaan. |
-| Dashboard | Halaman utama pengelola website. |
-| Manajemen Konten | Menambahkan, melihat, mengedit, dan menghapus konten website. |
-| Logout | Mengakhiri sesi pengelola. |
+| Laravel 13 | Framework utama pengembangan website. |
+| PHP 8.3+ | Bahasa pemrograman sisi server. |
+| MySQL / MariaDB | Pengelolaan basis data. |
+| HTML5 | Penyusunan struktur halaman website. |
+| CSS3 | Pengaturan tampilan dan tata letak. |
+| JavaScript | Mendukung interaksi pada halaman website. |
+| Composer | Pengelolaan dependensi PHP. |
+| Vite | Pengelolaan aset frontend. |
 
-## Teknologi yang Digunakan
+## Tim Pengembang dan Kontributor
 
-| Teknologi | Kegunaan |
+Website Yayasan Griya Kemandirian Masyarakat dikembangkan melalui kolaborasi tim dengan pembagian peran dan tanggung jawab sebagai berikut.
+
+| Nama Lengkap | Peran |
 |---|---|
-| PHP 8.3+ | Bahasa pemrograman backend. |
-| Laravel 13 | Framework pengembangan aplikasi web. |
-| MySQL / MariaDB | Sistem manajemen basis data. |
-| Blade | Template engine Laravel. |
-| HTML5 | Struktur halaman website. |
-| CSS3 | Styling dan tampilan antarmuka. |
-| JavaScript | Interaktivitas halaman website. |
-| Composer | Dependency management PHP. |
-| Git & GitHub | Version control dan penyimpanan source code. |
+| Dzaki Fasya | Product Owner |
+| Muhammad Rizky Ardiansyah | Scrum Master |
+| Salma Haniya Rahma | Media Kreatif |
+| Labibah Nurrahmah | Media Kreatif |
+| Dedi Kurnia Siregar | Developer |
+| Nabila F Andina Lubis | Developer |
+| Nicha Amelia Srg | Media Kreatif |
 
-## Persyaratan Sistem
+## Repository Proyek
 
-Sebelum menjalankan project, pastikan perangkat telah memiliki:
+Source code pengembangan website dikelola melalui GitHub.
 
-- PHP versi 8.3 atau lebih baru yang kompatibel dengan Laravel 13.
-- Composer.
-- MySQL atau MariaDB.
-- Web browser.
-- Git (opsional, untuk version control).
+<p align="center">
+  <a href="https://github.com/Dzakifasya/Website-Yayasan-Griya-Kemandirian-Masyarakat">
+    <img src="https://img.shields.io/badge/GitHub-Project%20Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repository">
+  </a>
+</p>
 
-Ekstensi PHP yang diperlukan antara lain:
-
-- OpenSSL
-- PDO
-- PDO MySQL
-- Mbstring
-- Ctype
-- Fileinfo
-- JSON
-- XML
-- Curl
-- GD
-- ZIP
-
-## Instalasi dan Menjalankan Project
-
-### 1. Clone Repository
-
-```bash
-git clone https://github.com/Dzakifasya/Website-Yayasan-Griya-Kemandirian-Masyarakat.git
-```
-
-### 2. Masuk ke Direktori Project
-
-```bash
-cd Website-Yayasan-Griya-Kemandirian-Masyarakat
-```
-
-### 3. Install Dependency
-
-```bash
-composer install
-```
-
-### 4. Konfigurasi Environment
-
-Salin file `.env.example` menjadi `.env`.
-
-Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Linux / macOS:
-
-```bash
-cp .env.example .env
-```
-
-### 5. Generate Application Key
-
-```bash
-php artisan key:generate
-```
-
-### 6. Konfigurasi Database
-
-Buat database dengan nama:
-
-```sql
-CREATE DATABASE yayasan_gkm;
-```
-
-Sesuaikan konfigurasi database pada file `.env`:
-
-```env
-APP_NAME="Yayasan GKM"
-APP_URL=http://127.0.0.1:8000
-
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=yayasan_gkm
-DB_USERNAME=root
-DB_PASSWORD=
-```
-
-Sesuaikan username dan password database dengan konfigurasi perangkat masing-masing.
-
-Jika file database `database/yayasan_gkm.sql` tersedia di repository, import file tersebut ke database `yayasan_gkm` sebelum menjalankan aplikasi.
-
-### 7. Buat Storage Link
-
-```bash
-php artisan storage:link
-```
-
-Perintah ini menghubungkan direktori penyimpanan publik Laravel ke direktori `public/storage`, sehingga file gambar dapat diakses melalui website.
-
-### 8. Jalankan Aplikasi
-
-```bash
-php artisan serve
-```
-
-Buka website melalui browser:
-
-```text
-http://127.0.0.1:8000
-```
-
-Halaman login pengelola:
-
-```text
-http://127.0.0.1:8000/pengelola/login
-```
-
-> **Catatan:** Pastikan database telah dikonfigurasi dan data akun pengelola tersedia sebelum mencoba login.
-
-## Struktur Direktori
-
-```text
-yayasan-gkm/
-│
-├── app/
-│   ├── Http/
-│   │   └── Controllers/
-│   └── Models/
-│
-├── bootstrap/
-├── config/
-├── database/
-│   ├── migrations/
-│   └── yayasan_gkm.sql
-│
-├── public/
-│   └── storage/
-│
-├── resources/
-│   └── views/
-│       ├── auth/
-│       ├── kemitraan/
-│       ├── kontak/
-│       ├── pengelola/
-│       ├── profil/
-│       └── ...
-│
-├── routes/
-│   └── web.php
-│
-├── storage/
-├── tests/
-├── .env.example
-├── artisan
-├── composer.json
-└── README.md
-```
-
-*Struktur di atas merupakan gambaran direktori utama project.*
-
-## Keamanan
-
-Beberapa hal yang perlu diperhatikan ketika menggunakan atau mengembangkan project ini:
-
-- Jangan mengunggah file `.env` ke repository publik.
-- Jangan menyimpan password database atau kredensial administrator di dalam source code.
-- Gunakan `.env.example` sebagai contoh konfigurasi environment.
-- Jangan mengunggah file backup database yang berisi data sensitif.
-- Pastikan autentikasi diterapkan pada halaman pengelola.
-
-## Pengembangan
-
-Project ini dikembangkan sebagai bagian dari kegiatan pengembangan perangkat lunak pada bidang Rekayasa Perangkat Lunak.
-
-Pengembangan dilakukan menggunakan framework Laravel dengan pendekatan aplikasi web yang memisahkan halaman publik dan halaman pengelolaan konten.
-
-## Kontributor
-Dzaki Fasyа
-Dedi Kurnia Siregar
-Nabila F Andina Lubis
-Muhammad Rizky Ardiansyah
-Salma Haniya Rahma
-Labibah Nurrahmah
-Nicha Amelia Srg
-
-**Project:** Website Yayasan Griya Kemandirian Masyarakat (GKM)
+**Repository:**  
+[Website Yayasan Griya Kemandirian Masyarakat](https://github.com/Dzakifasya/Website-Yayasan-Griya-Kemandirian-Masyarakat)
 
 ---
 
 <p align="center">
-  <strong>Yayasan Griya Kemandirian Masyarakat</strong>
+  <strong>YAYASAN GRIYA KEMANDIRIAN MASYARAKAT</strong>
   <br>
-  <sub>Membangun kemandirian dan memberikan manfaat bagi masyarakat.</sub>
+  <sub>Website Resmi Yayasan Griya Kemandirian Masyarakat</sub>
+  <br><br>
+  <sub>Developed with collaboration, technology, and commitment to digital information.</sub>
 </p>
