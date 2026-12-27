@@ -29,3 +29,6 @@ Thumbs.db
 /storage/framework/
 /storage/logs/
 /bootstrap/cache/*.php
+
+# Local database dump
+/database/yayasan_gkm.sql
