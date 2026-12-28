@@ -60,8 +60,8 @@
                     <a href="{{ route('kemitraan.index') }}">Kemitraan</a>
                     <a href="{{ route('kontak.index') }}">Kontak</a>
 
-                    <a href="{{ route('kontak.index') }}"
-                       class="button button--primary nav-cta">
+                   <a href="{{ url('/kemitraan') }}"
+                    class="button button--primary nav-cta">
                         Hubungi Kami
                     </a>
                 </nav>

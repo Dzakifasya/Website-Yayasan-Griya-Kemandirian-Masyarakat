@@ -167,11 +167,11 @@
                 <p>Bangun kolaborasi yang berdampak bagi keluarga.</p>
             </div>
 
-            <a
-                href="{{ route('home') }}#kontak"
+           <a
+                href="{{ url('/kemitraan') }}"
                 class="partnership-banner__button"
             >
-                Hubungi GKM
+                Hubungi Kami
             </a>
         </div>
 
