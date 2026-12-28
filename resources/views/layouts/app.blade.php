@@ -18,14 +18,14 @@
         <div class="topbar">
             <div class="site-container topbar__inner">
                 <div>
-                    @if(!empty($footerKontak?->nomor_telepon))
-                        <span>{{ $footerKontak->nomor_telepon }}</span>
-                    @endif
+    @if(!empty($footerKontak?->nomor_telepon))
+        <span>{{ $footerKontak->nomor_telepon }}</span>
+    @endif
 
-                    @if(!empty($footerKontak?->email))
-                        <span>{{ $footerKontak->email }}</span>
-                    @endif
-                </div>
+    @if(!empty($footerKontak?->email))
+        <span>{{ $footerKontak->email }}</span>
+    @endif
+</div>
             </div>
         </div>
 
@@ -59,8 +59,7 @@
                     <a href="{{ route('publikasi.index') }}">Publikasi</a>
                     <a href="{{ route('kemitraan.index') }}">Kemitraan</a>
                     <a href="{{ route('kontak.index') }}">Kontak</a>
-                    <a href="{{ url('/pengelola/login') }}">Login Pengelola</a>
-                   <a href="{{ url('/kemitraan') }}"
+                    <a href="{{ url('/kemitraan') }}"
                     class="button button--primary nav-cta">
                         Hubungi Kami
                     </a>
@@ -98,17 +97,14 @@
                             dan mandiri sejak 2014.
                         </p>
 
-                        @if(!empty($footerKontak?->link_google_maps))
-                            <a
-                                href="{{ $footerKontak->link_google_maps }}"
-                                class="footer-map"
-                                target="_blank"
-                                rel="noopener noreferrer"
+                        <a href="{{ route('home') }}" class="footer-logo-link">
+                            <img
+                                src="{{ asset('images/gkm/logo.webp') }}"
+                                alt="Logo Yayasan Griya Kemandirian Masyarakat"
+                                class="footer-logo"
+                                loading="lazy"
                             >
-                                <span aria-hidden="true">⌖</span>
-                                Lihat di Google Maps
-                            </a>
-                        @endif
+                        </a>
 
                     </div>
 
@@ -149,67 +145,56 @@
                         <h2>Kontak Kami</h2>
 
                         @if(!empty($footerKontak?->whatsapp))
-
                             <a
                                 href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $footerKontak->whatsapp) }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                <span aria-hidden="true">◉</span>
-                                WhatsApp / Telp:
-                                {{ $footerKontak->nomor_telepon ?? $footerKontak->whatsapp }}
+                                WhatsApp: {{ $footerKontak->whatsapp }}
                             </a>
+                        @endif
 
-                        @elseif(!empty($footerKontak?->nomor_telepon))
-
+                        @if(!empty($footerKontak?->nomor_telepon))
                             <a href="tel:{{ $footerKontak->nomor_telepon }}">
-                                <span aria-hidden="true">◉</span>
-                                Telp: {{ $footerKontak->nomor_telepon }}
+                                Telepon: {{ $footerKontak->nomor_telepon }}
                             </a>
-
                         @endif
 
                         @if(!empty($footerKontak?->email))
-
                             <a href="mailto:{{ $footerKontak->email }}">
-                                <span aria-hidden="true">✉</span>
                                 {{ $footerKontak->email }}
                             </a>
-
                         @endif
 
                         @if(!empty($footerKontak?->alamat))
-
-                            <p>
-                                <span aria-hidden="true">⌖</span>
+                            <p class="footer-address">
                                 {{ $footerKontak->alamat }}
                             </p>
-
                         @endif
 
-                        @if(is_array($footerKontak?->media_sosial))
+                        <div class="footer-map-container">
+                            <iframe
+                                src="https://maps.google.com/maps?q=-6.420536,106.846225&z=15&output=embed"
+                                width="100%"
+                                height="180"
+                                style="border:0;"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="Lokasi Yayasan GKM"
+                            ></iframe>
 
-                            @foreach($footerKontak->media_sosial as $platform => $url)
-
-                                @if(is_string($url) && filter_var($url, FILTER_VALIDATE_URL))
-
-                                    <a
-                                        href="{{ $url }}"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        <span aria-hidden="true">◎</span>
-                                        {{ ucfirst($platform) }}
-                                    </a>
-
-                                @endif
-
-                            @endforeach
-
-                        @endif
+                            <a
+                                href="https://www.google.com/maps/search/Sidamukti+RT+01+RW+03+No+88,+Sukamaju,+Cilodong,+Depok+16475/@-6.420536,106.846225,13z?hl=en-US&entry=ttu"
+                                class="footer-map"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Lihat di Google Maps
+                            </a>
+                        </div>
 
                     </div>
-
                 </div>
 
 
