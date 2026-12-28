@@ -59,7 +59,7 @@
                     <a href="{{ route('publikasi.index') }}">Publikasi</a>
                     <a href="{{ route('kemitraan.index') }}">Kemitraan</a>
                     <a href="{{ route('kontak.index') }}">Kontak</a>
-
+                    <a href="{{ url('/pengelola/login') }}">Login Pengelola</a>
                    <a href="{{ url('/kemitraan') }}"
                     class="button button--primary nav-cta">
                         Hubungi Kami

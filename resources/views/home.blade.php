@@ -157,6 +157,55 @@
     </div>
 </section>
 
+{{-- GALERI DOKUMENTASI --}}
+<section class="section section--home-gallery" id="galeri">
+    <div class="site-container">
+
+        <div class="program-section-heading">
+            <h2>Dokumentasi Kegiatan</h2>
+            <p>Berbagai kegiatan dan langkah nyata Yayasan GKM bersama masyarakat.</p>
+        </div>
+
+        <div class="home-gallery-grid">
+            @if(isset($galeri) && $galeri->isNotEmpty())
+
+                @foreach($galeri as $item)
+                    <figure class="home-gallery-item">
+                        <img
+                            src="{{ asset('storage/' . $item->gambar) }}"
+                            alt="{{ $item->judul }}"
+                            loading="lazy"
+                        >
+                    </figure>
+                @endforeach
+
+            @else
+
+                @foreach([
+                    'galeri-dokumentasi-01.webp',
+                    'galeri-dokumentasi-02.webp',
+                    'galeri-dokumentasi-03.webp',
+                    'galeri-dokumentasi-04.webp',
+                    'galeri-dokumentasi-05.jpeg',
+                    'galeri-dokumentasi-06.jpg',
+                ] as $foto)
+
+                    <figure class="home-gallery-item">
+                        <img
+                            src="{{ asset('images/gkm/' . $foto) }}"
+                            alt="Dokumentasi kegiatan Yayasan GKM"
+                            loading="lazy"
+                        >
+                    </figure>
+
+                @endforeach
+
+            @endif
+        </div>
+
+    </div>
+</section>
+
 {{-- BANNER KEMITRAAN --}}
 <section class="section section--partnership" id="kemitraan">
     <div class="site-container">

@@ -10,7 +10,10 @@ class PublikasiController extends Controller
     public function index()
     {
         $berita = Berita::where('status', 'published')
-            ->whereDate('tanggal_publikasi', '<=', now()->toDateString())
+            ->where(function ($query) {
+                $query->whereNull('tanggal_publikasi')
+                    ->orWhereDate('tanggal_publikasi', '<=', now()->toDateString());
+            })
             ->orderByDesc('tanggal_publikasi')
             ->paginate(6, ['*'], 'berita_page');
 

@@ -49,17 +49,15 @@
             {{-- KONTEN BERITA --}}
             @if ($tab === 'berita')
 
-                @if ($berita->count())
-                    @php
-                        $item = $berita->first();
-                    @endphp
+                @forelse ($berita as $item)
 
-                    <div class="publication-feature">
+                    <article class="publication-feature">
                         <div class="publication-feature__visual">
                             @if ($item->gambar)
                                 <img
                                     src="{{ asset('storage/' . $item->gambar) }}"
                                     alt="{{ $item->judul }}"
+                                    loading="lazy"
                                 >
                             @else
                                 <div class="publication-placeholder">
@@ -69,6 +67,13 @@
                         </div>
 
                         <div class="publication-feature__content">
+
+                            @if ($item->tanggal_publikasi)
+                                <p>
+                                    {{ $item->tanggal_publikasi->format('d F Y') }}
+                                </p>
+                            @endif
+
                             <h2>{{ $item->judul }}</h2>
 
                             <p>{{ $item->ringkasan }}</p>
@@ -79,51 +84,115 @@
                             >
                                 Baca selengkapnya
                             </a>
+
                         </div>
-                    </div>
-                @else
+                    </article>
+
+                @empty
+
                     <div class="publication-feature">
                         <div class="publication-feature__visual">
                             <div class="publication-placeholder">
-                                <span>▧</span>
-                                <strong>Dokumentasi Berita GKM</strong>
+                                <strong>Belum Ada Berita</strong>
                             </div>
                         </div>
 
                         <div class="publication-feature__content">
                             <h2>Publikasi kegiatan GKM</h2>
                             <p>
-                                Informasi berita dan kegiatan Yayasan GKM
+                                Berita dan informasi kegiatan Yayasan GKM
                                 akan ditampilkan pada halaman ini.
                             </p>
                         </div>
                     </div>
-                @endif
+
+                @endforelse
+
+                <div class="publication-pagination">
+                    {{ $berita->appends(['tab' => 'berita'])->links() }}
+                </div>
 
             {{-- KONTEN GALERI --}}
+            @elseif ($tab === 'galeri')
+
+                @if ($galeri->count())
+
+                    <div class="publication-gallery">
+
+                        @foreach ($galeri as $item)
+
+                            <figure class="publication-gallery__item">
+
+                                @if ($item->gambar)
+                                    <img
+                                        src="{{ asset('storage/' . $item->gambar) }}"
+                                        alt="{{ $item->judul }}"
+                                        loading="lazy"
+                                    >
+                                @else
+                                    <div class="publication-gallery__placeholder">
+                                        Dokumentasi kegiatan GKM
+                                    </div>
+                                @endif
+
+                                <figcaption>
+                                    <strong>{{ $item->judul }}</strong>
+
+                                    @if ($item->deskripsi)
+                                        <p>{{ $item->deskripsi }}</p>
+                                    @endif
+
+                                    @if ($item->tanggal_kegiatan)
+                                        <small>
+                                            {{ $item->tanggal_kegiatan->format('d F Y') }}
+                                        </small>
+                                    @endif
+                                </figcaption>
+
+                            </figure>
+
+                        @endforeach
+
+                    </div>
+
+                    <div class="publication-pagination">
+                        {{ $galeri->appends(['tab' => 'galeri'])->links() }}
+                    </div>
+
+                @else
+
+    <div class="publication-gallery">
+
+        @foreach([
+            'galeri-dokumentasi-01.webp',
+            'galeri-dokumentasi-02.webp',
+            'galeri-dokumentasi-03.webp',
+            'galeri-dokumentasi-04.webp',
+            'galeri-dokumentasi-05.jpeg',
+            'galeri-dokumentasi-06.jpg',
+        ] as $foto)
+
+            <figure class="publication-gallery__item">
+                <img
+                    src="{{ asset('images/gkm/' . $foto) }}"
+                    alt="Dokumentasi kegiatan Yayasan GKM"
+                    loading="lazy"
+                >
+            </figure>
+
+        @endforeach
+
+    </div>
+
+@endif
+
             @else
 
-                <div class="publication-gallery">
-
-                    @foreach ([
-                        'galeri-dokumentasi-01.webp',
-                        'galeri-dokumentasi-02.webp',
-                        'galeri-dokumentasi-03.webp',
-                        'galeri-dokumentasi-04.webp',
-                        'galeri-dokumentasi-05.jpeg',
-                        'galeri-dokumentasi-06.jpg',
-                    ] as $foto)
-
-                        <figure class="publication-gallery__item">
-                            <img
-                                src="{{ asset('images/gkm/' . $foto) }}"
-                                alt="Dokumentasi kegiatan Yayasan GKM"
-                                loading="lazy"
-                            >
-                        </figure>
-
-                    @endforeach
-
+                <div class="publication-feature">
+                    <div class="publication-feature__content">
+                        <h2>Halaman tidak ditemukan</h2>
+                        <p>Silakan pilih tab Berita atau Galeri.</p>
+                    </div>
                 </div>
 
             @endif

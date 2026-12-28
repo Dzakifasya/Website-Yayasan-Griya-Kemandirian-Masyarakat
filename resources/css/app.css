@@ -1437,6 +1437,16 @@ a {
     overflow: hidden;
     border-radius: 10px;
     background: #e8efeb;
+
+    @media (min-width: 769px) {
+    .publication-feature {
+        margin-bottom: 44px;
+    }
+
+    .publication-feature:last-child {
+        margin-bottom: 0;
+    }
+}
 }
 
 .publication-feature__visual img {
@@ -3411,3 +3421,4 @@ a.contact-card:hover {
         transition: none;
     }
 }
+
