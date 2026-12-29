@@ -55,7 +55,7 @@ class PengelolaKontenController extends Controller
                 'ringkasan' => 'nullable|string|max:255',
                 'isi' => 'nullable|string',
                 'tanggal_publikasi' => 'nullable|date',
-                'gambar' => 'nullable|image|max:2048',
+                'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
                 'status' => 'required|in:draft,published',
             ]);
 
@@ -75,7 +75,7 @@ class PengelolaKontenController extends Controller
                 'judul' => 'required|string|max:255',
                 'deskripsi' => 'nullable|string',
                 'tanggal_kegiatan' => 'nullable|date',
-                'gambar' => 'required|image|max:2048',
+                'gambar' => 'required|image|mimes:jpg,jpeg,png,webp|max:10240',
                 'status' => 'required|in:draft,published',
             ]);
 
@@ -92,7 +92,7 @@ class PengelolaKontenController extends Controller
                 'kategori' => 'required|string|max:255',
                 'deskripsi' => 'nullable|string',
                 'urutan' => 'required|integer|min:0',
-                'gambar' => 'nullable|image|max:2048',
+                'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
                 'status' => 'required|in:draft,published',
             ]);
 
@@ -117,7 +117,7 @@ class PengelolaKontenController extends Controller
                 'sejarah' => 'nullable|string',
                 'visi' => 'nullable|string',
                 'misi' => 'nullable|string',
-                'foto' => 'nullable|image|max:2048',
+                'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
             ]);
 
             $profil = ProfilYayasan::firstOrNew();
@@ -172,7 +172,7 @@ class PengelolaKontenController extends Controller
                 'ringkasan' => 'nullable|string|max:255',
                 'isi' => 'nullable|string',
                 'tanggal_publikasi' => 'nullable|date',
-                'gambar' => 'nullable|image|max:2048',
+                'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
                 'status' => 'required|in:draft,published',
             ]);
 
@@ -188,7 +188,7 @@ class PengelolaKontenController extends Controller
                 'judul' => 'required|string|max:255',
                 'deskripsi' => 'nullable|string',
                 'tanggal_kegiatan' => 'nullable|date',
-                'gambar' => 'nullable|image|max:2048',
+                'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
                 'status' => 'required|in:draft,published',
             ]);
         }
@@ -199,7 +199,7 @@ class PengelolaKontenController extends Controller
                 'kategori' => 'required|string|max:255',
                 'deskripsi' => 'nullable|string',
                 'urutan' => 'required|integer|min:0',
-                'gambar' => 'nullable|image|max:2048',
+                'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
                 'status' => 'required|in:draft,published',
             ]);
 
@@ -217,7 +217,7 @@ class PengelolaKontenController extends Controller
                 'sejarah' => 'nullable|string',
                 'visi' => 'nullable|string',
                 'misi' => 'nullable|string',
-                'foto' => 'nullable|image|max:2048',
+                'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
             ]);
         }
 
@@ -256,12 +256,21 @@ class PengelolaKontenController extends Controller
         $konten = $model::findOrFail($id);
 
         $kolomGambar = $jenis === 'profil' ? 'foto' : 'gambar';
+        $pathGambar = $konten->$kolomGambar;
 
-        if ($konten->$kolomGambar) {
-            Storage::disk('public')->delete($konten->$kolomGambar);
+        // Hapus record dari database terlebih dahulu.
+        $berhasilDihapus = $konten->delete();
+
+        if (!$berhasilDihapus) {
+            return redirect()
+                ->route('pengelola.konten.index')
+                ->with('error', 'Konten gagal dihapus dari database.');
         }
 
-        $konten->delete();
+        // Hapus file gambar setelah record berhasil dihapus.
+        if ($pathGambar) {
+            Storage::disk('public')->delete($pathGambar);
+        }
 
         return redirect()
             ->route('pengelola.konten.index')

@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Publikasi GKM - Yayasan GKM')
@@ -159,32 +158,7 @@
                         {{ $galeri->appends(['tab' => 'galeri'])->links() }}
                     </div>
 
-                @else
-
-    <div class="publication-gallery">
-
-        @foreach([
-            'galeri-dokumentasi-01.webp',
-            'galeri-dokumentasi-02.webp',
-            'galeri-dokumentasi-03.webp',
-            'galeri-dokumentasi-04.webp',
-            'galeri-dokumentasi-05.jpeg',
-            'galeri-dokumentasi-06.jpg',
-        ] as $foto)
-
-            <figure class="publication-gallery__item">
-                <img
-                    src="{{ asset('images/gkm/' . $foto) }}"
-                    alt="Dokumentasi kegiatan Yayasan GKM"
-                    loading="lazy"
-                >
-            </figure>
-
-        @endforeach
-
-    </div>
-
-@endif
+                @endif
 
             @else
 
