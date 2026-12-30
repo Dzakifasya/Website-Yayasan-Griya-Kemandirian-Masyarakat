@@ -157,6 +157,7 @@
     </div>
 </section>
 
+
 {{-- GALERI DOKUMENTASI --}}
 <section class="section section--home-gallery" id="galeri">
     <div class="site-container">
@@ -166,9 +167,8 @@
             <p>Berbagai kegiatan dan langkah nyata Yayasan GKM bersama masyarakat.</p>
         </div>
 
-        <div class="home-gallery-grid">
-            @if(isset($galeri) && $galeri->isNotEmpty())
-
+        @if(isset($galeri) && $galeri->isNotEmpty())
+            <div class="home-gallery-grid">
                 @foreach($galeri as $item)
                     <figure class="home-gallery-item">
                         <img
@@ -178,51 +178,12 @@
                         >
                     </figure>
                 @endforeach
-
-            @else
-
-                @foreach([
-                    'galeri-dokumentasi-01.webp',
-                    'galeri-dokumentasi-02.webp',
-                    'galeri-dokumentasi-03.webp',
-                    'galeri-dokumentasi-04.webp',
-                    'galeri-dokumentasi-05.jpeg',
-                    'galeri-dokumentasi-06.jpg',
-                ] as $foto)
-
-                    <figure class="home-gallery-item">
-                        <img
-                            src="{{ asset('images/gkm/' . $foto) }}"
-                            alt="Dokumentasi kegiatan Yayasan GKM"
-                            loading="lazy"
-                        >
-                    </figure>
-
-                @endforeach
-
-            @endif
-        </div>
-
-    </div>
-</section>
-
-{{-- BANNER KEMITRAAN --}}
-<section class="section section--partnership" id="kemitraan">
-    <div class="site-container">
-
-        <div class="partnership-banner">
-            <div class="partnership-banner__copy">
-                <h2>Mari tumbuh bersama GKM.</h2>
-                <p>Bangun kolaborasi yang berdampak bagi keluarga.</p>
             </div>
-
-           <a
-                href="{{ url('/kemitraan') }}"
-                class="partnership-banner__button"
-            >
-                Hubungi Kami
-            </a>
-        </div>
+        @else
+            <p class="home-gallery-empty">
+                Belum ada dokumentasi kegiatan yang tersedia.
+            </p>
+        @endif
 
     </div>
 </section>
