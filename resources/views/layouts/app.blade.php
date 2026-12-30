@@ -15,20 +15,6 @@
     {{-- HEADER PENGUNJUNG --}}
     @unless(request()->routeIs('pengelola.*'))
 
-        <div class="topbar">
-            <div class="site-container topbar__inner">
-                <div>
-    @if(!empty($footerKontak?->nomor_telepon))
-        <span>{{ $footerKontak->nomor_telepon }}</span>
-    @endif
-
-    @if(!empty($footerKontak?->email))
-        <span>{{ $footerKontak->email }}</span>
-    @endif
-</div>
-            </div>
-        </div>
-
         <header class="site-header">
             <div class="site-container site-header__inner">
 
@@ -37,6 +23,7 @@
                         src="{{ asset('images/gkm/logo.webp') }}"
                         alt="Logo Yayasan GKM"
                         class="brand__logo"
+                        decoding="async"
                     >
                 </a>
 
@@ -103,6 +90,7 @@
                                 alt="Logo Yayasan Griya Kemandirian Masyarakat"
                                 class="footer-logo"
                                 loading="lazy"
+                                decoding="async"
                             >
                         </a>
 
@@ -116,8 +104,8 @@
 
                         @forelse($footerPrograms as $program)
 
-                            <a href="{{ route('program.show', $program->slug) }}">
-                                {{ $program->nama_program }}
+                            <a href="{{ route('program.show', $program['slug']) }}">
+                                {{ $program['nama_program'] }}
                             </a>
 
                         @empty
@@ -144,33 +132,45 @@
 
                         <h2>Kontak Kami</h2>
 
-                        @if(!empty($footerKontak?->whatsapp))
+                        @if(!empty($footerKontak['whatsapp']))
                             <a
-                                href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $footerKontak->whatsapp) }}"
+                                href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $footerKontak['whatsapp']) }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                WhatsApp: {{ $footerKontak->whatsapp }}
+                                <span class="footer-contact-label">WhatsApp</span>
+                                {{ $footerKontak['whatsapp'] }}
                             </a>
                         @endif
 
-                        @if(!empty($footerKontak?->nomor_telepon))
-                            <a href="tel:{{ $footerKontak->nomor_telepon }}">
-                                Telepon: {{ $footerKontak->nomor_telepon }}
+                        @if(!empty($footerKontak['nomor_telepon']))
+                            <a href="tel:{{ $footerKontak['nomor_telepon'] }}">
+                                <span class="footer-contact-label">Telepon</span>
+                                {{ $footerKontak['nomor_telepon'] }}
                             </a>
                         @endif
 
-                        @if(!empty($footerKontak?->email))
-                            <a href="mailto:{{ $footerKontak->email }}">
-                                {{ $footerKontak->email }}
+                        @if(!empty($footerKontak['email']))
+                            <a href="mailto:{{ $footerKontak['email'] }}">
+                                <span class="footer-contact-label">Email</span>
+                                {{ $footerKontak['email'] }}
                             </a>
                         @endif
 
-                        @if(!empty($footerKontak?->alamat))
+                        @if(!empty($footerKontak['alamat']))
                             <p class="footer-address">
-                                {{ $footerKontak->alamat }}
+                                <span class="footer-contact-label">Alamat</span>
+                                {{ $footerKontak['alamat'] }}
                             </p>
                         @endif
+
+                    </div>
+
+
+                    {{-- LOKASI --}}
+                    <div class="footer-location">
+
+                        <h2>Lokasi Kami</h2>
 
                         <div class="footer-map-container">
                             <iframe
@@ -190,7 +190,7 @@
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                Lihat di Google Maps
+                                Lihat di Google Maps &rarr;
                             </a>
                         </div>
 

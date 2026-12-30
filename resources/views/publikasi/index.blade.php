@@ -57,6 +57,7 @@
                                     src="{{ asset('storage/' . $item->gambar) }}"
                                     alt="{{ $item->judul }}"
                                     loading="lazy"
+                                    decoding="async"
                                 >
                             @else
                                 <div class="publication-placeholder">
@@ -127,6 +128,7 @@
                                         src="{{ asset('storage/' . $item->gambar) }}"
                                         alt="{{ $item->judul }}"
                                         loading="lazy"
+                                        decoding="async"
                                     >
                                 @else
                                     <div class="publication-gallery__placeholder">

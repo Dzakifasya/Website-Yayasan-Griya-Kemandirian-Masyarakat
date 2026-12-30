@@ -55,11 +55,18 @@ if (menuButton && navigation) {
     });
 
     // Tutup menu ketika kembali ke tampilan desktop.
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 700) {
+    const desktopQuery = window.matchMedia('(min-width: 701px)');
+    const onDesktopChange = (event) => {
+        if (event.matches) {
             closeMenu();
         }
-    });
+    };
+
+    if (typeof desktopQuery.addEventListener === 'function') {
+        desktopQuery.addEventListener('change', onDesktopChange);
+    } else if (typeof desktopQuery.addListener === 'function') {
+        desktopQuery.addListener(onDesktopChange);
+    }
 }
 
 const prefersReducedMotion = window.matchMedia(
@@ -161,3 +168,172 @@ if (
         revealObserver.observe(element);
     });
 }
+
+// Sidebar toggle untuk seluruh halaman admin pengelola
+const initAdminSidebar = () => {
+    const dashboard = document.querySelector('.admin-dashboard');
+
+    if (!dashboard) {
+        return;
+    }
+
+    const sidebar = dashboard.querySelector('.admin-sidebar');
+
+    if (!sidebar) {
+        return;
+    }
+
+    const mobileQuery = window.matchMedia('(max-width: 768px)');
+    const toggleButtons = dashboard.querySelectorAll(
+        '[data-admin-sidebar-toggle], .admin-sidebar-toggle'
+    );
+    const closeButtons = dashboard.querySelectorAll(
+        '[data-admin-sidebar-close], .admin-sidebar-close'
+    );
+
+    let backdrop = dashboard.querySelector(
+        '[data-admin-sidebar-backdrop], .admin-sidebar-backdrop'
+    );
+
+    if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.className = 'admin-sidebar-backdrop';
+        backdrop.setAttribute('data-admin-sidebar-backdrop', '');
+        backdrop.setAttribute('aria-hidden', 'true');
+        dashboard.appendChild(backdrop);
+    }
+
+    const isMobile = () => mobileQuery.matches;
+
+    const syncState = () => {
+        if (isMobile()) {
+            const isOpen = dashboard.classList.contains('is-sidebar-open');
+
+            toggleButtons.forEach((button) => {
+                button.setAttribute('aria-expanded', String(isOpen));
+                button.setAttribute(
+                    'aria-label',
+                    isOpen ? 'Tutup menu sidebar' : 'Buka menu sidebar'
+                );
+            });
+
+            sidebar.setAttribute('aria-hidden', String(!isOpen));
+            backdrop.setAttribute('aria-hidden', String(!isOpen));
+            document.body.classList.toggle('admin-no-scroll', isOpen);
+        } else {
+            const isCollapsed = dashboard.classList.contains('is-sidebar-collapsed');
+            const isOpen = !isCollapsed;
+
+            toggleButtons.forEach((button) => {
+                button.setAttribute('aria-expanded', String(isOpen));
+                button.setAttribute(
+                    'aria-label',
+                    isOpen ? 'Tutup menu sidebar' : 'Buka menu sidebar'
+                );
+            });
+
+            sidebar.setAttribute('aria-hidden', String(!isOpen));
+            backdrop.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('admin-no-scroll');
+        }
+    };
+
+    const closeSidebar = (returnFocus = false) => {
+        if (isMobile()) {
+            dashboard.classList.remove('is-sidebar-open');
+        } else {
+            dashboard.classList.add('is-sidebar-collapsed');
+            dashboard.classList.remove('is-sidebar-open');
+        }
+
+        syncState();
+
+        if (returnFocus && toggleButtons.length > 0) {
+            toggleButtons[0].focus();
+        }
+    };
+
+    const toggleSidebar = () => {
+        if (isMobile()) {
+            dashboard.classList.toggle('is-sidebar-open');
+        } else {
+            dashboard.classList.toggle('is-sidebar-collapsed');
+            dashboard.classList.remove('is-sidebar-open');
+        }
+
+        syncState();
+    };
+
+    toggleButtons.forEach((button) => {
+        button.addEventListener('click', toggleSidebar);
+    });
+
+    closeButtons.forEach((button) => {
+        button.addEventListener('click', () => closeSidebar(true));
+    });
+
+    backdrop.addEventListener('click', () => closeSidebar(true));
+
+    sidebar.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            if (isMobile()) {
+                closeSidebar(false);
+            }
+        });
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (
+            event.key === 'Escape' &&
+            isMobile() &&
+            dashboard.classList.contains('is-sidebar-open')
+        ) {
+            closeSidebar(true);
+        }
+    });
+
+    const handleViewportChange = () => {
+        if (isMobile()) {
+            dashboard.classList.remove('is-sidebar-open');
+        } else {
+            dashboard.classList.remove('is-sidebar-open');
+        }
+
+        syncState();
+    };
+
+    if (typeof mobileQuery.addEventListener === 'function') {
+        mobileQuery.addEventListener('change', handleViewportChange);
+    } else if (typeof mobileQuery.addListener === 'function') {
+        mobileQuery.addListener(handleViewportChange);
+    }
+
+    syncState();
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAdminSidebar);
+} else {
+    initAdminSidebar();
+}
+
+// Toggle tampil/sembunyikan password di halaman login pengelola
+document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+    const targetId = button.getAttribute('data-password-toggle');
+    const input = targetId ? document.getElementById(targetId) : null;
+
+    if (!input) {
+        return;
+    }
+
+    button.addEventListener('click', () => {
+        const isVisible = input.type === 'text';
+        input.type = isVisible ? 'password' : 'text';
+        button.textContent = isVisible ? 'Lihat' : 'Sembunyi';
+        button.setAttribute('aria-pressed', String(!isVisible));
+        button.setAttribute(
+            'aria-label',
+            isVisible ? 'Tampilkan password' : 'Sembunyikan password'
+        );
+    });
+});

@@ -9,21 +9,30 @@ class PublikasiController extends Controller
 {
     public function index()
     {
-        $berita = Berita::where('status', 'published')
-            ->where(function ($query) {
-                $query->whereNull('tanggal_publikasi')
-                    ->orWhereDate('tanggal_publikasi', '<=', now()->toDateString());
-            })
-            ->orderByDesc('tanggal_publikasi')
-            ->paginate(6, ['*'], 'berita_page');
+        $tab = request('tab', 'berita');
 
-        $galeri = Galeri::where('status', 'published')
-            ->where(function ($query) {
-                $query->whereNull('tanggal_kegiatan')
-                    ->orWhereDate('tanggal_kegiatan', '<=', now()->toDateString());
-            })
-            ->orderByDesc('tanggal_kegiatan')
-            ->paginate(9, ['*'], 'galeri_page');
+        // Hanya query data tab yang sedang dibuka.
+        if ($tab === 'galeri') {
+            $berita = collect();
+            $galeri = Galeri::select('id', 'judul', 'deskripsi', 'gambar', 'tanggal_kegiatan')
+                ->where('status', 'published')
+                ->where(function ($query) {
+                    $query->whereNull('tanggal_kegiatan')
+                        ->orWhereDate('tanggal_kegiatan', '<=', now()->toDateString());
+                })
+                ->orderByDesc('tanggal_kegiatan')
+                ->paginate(9, ['*'], 'galeri_page');
+        } else {
+            $berita = Berita::select('id', 'judul', 'slug', 'ringkasan', 'gambar', 'tanggal_publikasi')
+                ->where('status', 'published')
+                ->where(function ($query) {
+                    $query->whereNull('tanggal_publikasi')
+                        ->orWhereDate('tanggal_publikasi', '<=', now()->toDateString());
+                })
+                ->orderByDesc('tanggal_publikasi')
+                ->paginate(6, ['*'], 'berita_page');
+            $galeri = collect();
+        }
 
         return view('publikasi.index', compact(
             'berita',

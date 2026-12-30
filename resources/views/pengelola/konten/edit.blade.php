@@ -7,30 +7,26 @@
 
 <div class="admin-dashboard">
 
-    <aside class="admin-sidebar">
-        <div class="admin-brand">
-            <h2>GKM / CMS</h2>
-        </div>
-
-        <nav class="admin-navigation">
-            <a href="{{ route('pengelola.dashboard') }}">Dashboard</a>
-            <a href="{{ route('pengelola.konten.index') }}" class="active">Kelola konten</a>
-            <a href="{{ route('pengelola.konten.create') }}">Tambah konten</a>
-            <a href="{{ route('home') }}">Lihat website</a>
-        </nav>
-
-        <div class="admin-sidebar-bottom">
-            <form action="{{ route('pengelola.logout') }}" method="POST">
-                @csrf
-                <button type="submit">Keluar</button>
-            </form>
-        </div>
-    </aside>
+    @include('pengelola.partials.sidebar')
 
     <main class="admin-main">
 
-        <div class="admin-breadcrumb">
-            PENGELOLA WEBSITE / Kelola konten / <span>Edit konten</span>
+        <div class="admin-topbar">
+            <button
+                type="button"
+                class="admin-sidebar-toggle"
+                data-admin-sidebar-toggle
+                aria-label="Tutup menu sidebar"
+                aria-controls="admin-sidebar"
+                aria-expanded="true"
+            >
+                <span class="admin-sidebar-toggle__icon" aria-hidden="true">&#9776;</span>
+                <span>Menu</span>
+            </button>
+
+            <div class="admin-breadcrumb">
+                PENGELOLA WEBSITE / Kelola konten / <span>Edit konten</span>
+            </div>
         </div>
 
         <div class="admin-heading">
@@ -102,7 +98,7 @@
                             <img
                                 src="{{ asset('storage/' . $konten->foto) }}"
                                 alt="Foto profil yayasan"
-                                style="max-width: 220px; height: auto;"
+                                class="admin-image-preview"
                             >
                         @endif
 
@@ -160,7 +156,7 @@
                             <img
                                 src="{{ asset('storage/' . $konten->gambar) }}"
                                 alt="Gambar program"
-                                style="max-width: 220px; height: auto;"
+                                class="admin-image-preview"
                             >
                         @endif
 
@@ -210,7 +206,7 @@
                             <img
                                 src="{{ asset('storage/' . $konten->gambar) }}"
                                 alt="Gambar berita"
-                                style="max-width: 220px; height: auto;"
+                                class="admin-image-preview"
                             >
                         @endif
 
@@ -255,7 +251,7 @@
                             <img
                                 src="{{ asset('storage/' . $konten->gambar) }}"
                                 alt="Foto dokumentasi"
-                                style="max-width: 220px; height: auto;"
+                                class="admin-image-preview"
                             >
                         @endif
 

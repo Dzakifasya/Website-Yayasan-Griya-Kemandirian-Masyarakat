@@ -24,31 +24,33 @@
                 &larr; Kembali ke Berita
             </a>
 
-            <article style="max-width: 850px; margin: 30px auto 0;">
+            <article class="publication-detail">
 
                 @if ($berita->gambar)
                     <img
                         src="{{ asset('storage/' . $berita->gambar) }}"
                         alt="{{ $berita->judul }}"
-                        style="display:block; width:100%; max-height:460px; object-fit:cover; border-radius:12px; margin-bottom:28px;"
+                        fetchpriority="high"
+                        decoding="async"
+                        class="publication-detail__image"
                     >
                 @endif
 
-                <div style="color:var(--muted); font-size:14px; margin-bottom:14px;">
+                <div class="publication-detail__date">
                     {{ $berita->tanggal_publikasi?->translatedFormat('d F Y') }}
                 </div>
 
-                <h2 style="color:var(--ink); font-size:clamp(25px, 3vw, 34px); line-height:1.3; margin-bottom:18px;">
+                <h2 class="publication-detail__title">
                     {{ $berita->judul }}
                 </h2>
 
                 @if ($berita->ringkasan)
-                    <p style="font-size:17px; color:var(--muted); line-height:1.8; margin-bottom:24px;">
+                    <p class="publication-detail__summary">
                         {{ $berita->ringkasan }}
                     </p>
                 @endif
 
-                <div style="color:var(--ink); font-size:16px; line-height:1.9; white-space:pre-line;">
+                <div class="publication-detail__body">
                     {{ $berita->isi }}
                 </div>
 

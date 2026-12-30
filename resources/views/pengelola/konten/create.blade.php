@@ -8,29 +8,27 @@
 <div class="admin-dashboard">
 
     {{-- SIDEBAR --}}
-    <aside class="admin-sidebar">
-        <div class="admin-brand">
-            <h2>GKM / CMS</h2>
-        </div>
-
-        <nav class="admin-navigation">
-            <a href="{{ route('pengelola.dashboard') }}">Dashboard</a>
-            <a href="{{ route('pengelola.konten.index') }}">Kelola konten</a>
-            <a href="{{ route('pengelola.konten.create') }}" class="active">Tambah konten</a>
-            <a href="{{ route('home') }}">Lihat website</a>
-        </nav>
-
-        <form action="{{ route('pengelola.logout') }}" method="POST" class="admin-logout-form">
-            @csrf
-            <button type="submit" class="admin-logout">Keluar</button>
-        </form>
-    </aside>
+    @include('pengelola.partials.sidebar')
 
     {{-- MAIN CONTENT --}}
     <main class="admin-main">
 
-        <div class="admin-breadcrumb">
-            PENGELOLA WEBSITE / <span>Tambah konten</span>
+        <div class="admin-topbar">
+            <button
+                type="button"
+                class="admin-sidebar-toggle"
+                data-admin-sidebar-toggle
+                aria-label="Tutup menu sidebar"
+                aria-controls="admin-sidebar"
+                aria-expanded="true"
+            >
+                <span class="admin-sidebar-toggle__icon" aria-hidden="true">&#9776;</span>
+                <span>Menu</span>
+            </button>
+
+            <div class="admin-breadcrumb">
+                PENGELOLA WEBSITE / <span>Tambah konten</span>
+            </div>
         </div>
 
         <div class="admin-heading">

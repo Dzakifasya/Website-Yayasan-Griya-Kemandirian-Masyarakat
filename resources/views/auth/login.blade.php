@@ -7,11 +7,13 @@
 <section class="pengelola-login">
     <div class="login-intro">
         <div class="login-intro-content">
-            <img
-                src="{{ asset('images/gkm/logo.webp') }}"
-                alt="Logo Yayasan GKM"
-                class="login-logo"
-            >
+            <a href="{{ route('home') }}" class="login-logo-badge" aria-label="Beranda Yayasan GKM">
+                <img
+                    src="{{ asset('images/gkm/logo.webp') }}"
+                    alt="Logo Yayasan GKM"
+                    class="login-logo"
+                >
+            </a>
 
             <span class="login-label">PORTAL PENGELOLA</span>
 
@@ -21,10 +23,16 @@
                 Portal pengelola website Yayasan Griya Kemandirian
                 Masyarakat untuk mengelola informasi dan kegiatan yayasan.
             </p>
+
+            <ul class="login-highlights">
+                <li>Kelola profil, program, dan kegiatan yayasan</li>
+                <li>Publikasi berita dan dokumentasi galeri</li>
+                <li>Akses terlindungi khusus pengelola resmi</li>
+            </ul>
         </div>
 
         <span class="login-intro-footer">
-            Yayasan Griya Kemandirian Masyarakat
+            &copy; {{ date('Y') }} Yayasan Griya Kemandirian Masyarakat
         </span>
     </div>
 
@@ -74,14 +82,25 @@
 
                 <div class="login-field">
                     <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Masukkan password"
-                        autocomplete="current-password"
-                        required
-                    >
+                    <div class="login-password-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Masukkan password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="login-password-toggle"
+                            data-password-toggle="password"
+                            aria-label="Tampilkan password"
+                            aria-pressed="false"
+                        >
+                            Lihat
+                        </button>
+                    </div>
                 </div>
 
                 <button type="submit" class="login-submit">

@@ -16,6 +16,8 @@
                 <img
                     src="{{ $program->foto_url }}"
                     alt="{{ $program->nama_program }}"
+                    fetchpriority="high"
+                    decoding="async"
                 >
             </div>
 

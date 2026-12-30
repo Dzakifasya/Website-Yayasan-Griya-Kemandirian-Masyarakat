@@ -59,6 +59,7 @@
                 src="{{ asset('images/gkm/beranda-utama.webp') }}"
                 alt="Dokumentasi kegiatan Yayasan GKM"
                 fetchpriority="high"
+                decoding="async"
             >
         </div>
 
@@ -85,12 +86,14 @@
                                 src="{{ asset('storage/'.$program->gambar) }}"
                                 alt="{{ $program->nama_program }}"
                                 loading="lazy"
+                                decoding="async"
                             >
                         @else
                             <img
                                 src="{{ asset('images/gkm/'.$programUnggulan[$index]['foto']) }}"
                                 alt="{{ $program->nama_program }}"
                                 loading="lazy"
+                                decoding="async"
                             >
                         @endif
                     </div>
@@ -122,6 +125,7 @@
                                 src="{{ asset('images/gkm/'.$item['foto']) }}"
                                 alt="{{ $item['nama'] }}"
                                 loading="lazy"
+                                decoding="async"
                             >
                         </div>
 
@@ -175,6 +179,7 @@
                             src="{{ asset('storage/' . $item->gambar) }}"
                             alt="{{ $item->judul }}"
                             loading="lazy"
+                            decoding="async"
                         >
                     </figure>
                 @endforeach

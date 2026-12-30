@@ -8,51 +8,29 @@
 <div class="admin-dashboard">
 
     {{-- SIDEBAR --}}
-    <aside class="admin-sidebar">
-
-        <div class="admin-brand">
-            <h2>GKM / CMS</h2>
-        </div>
-
-        <nav class="admin-navigation">
-
-            <a href="{{ route('pengelola.dashboard') }}" class="active">
-                Dashboard
-            </a>
-
-            <a href="{{ route('pengelola.konten.index') }}">
-                Kelola konten
-            </a>
-
-            <a href="{{ route('pengelola.konten.create') }}">
-                Tambah konten
-            </a>
-
-            <a href="{{ route('home') }}">
-                Lihat website
-            </a>
-
-        </nav>
-
-        <div class="admin-sidebar-bottom">
-            <form action="{{ route('pengelola.logout') }}" method="POST">
-                @csrf
-
-                <button type="submit">
-                    Keluar
-                </button>
-            </form>
-        </div>
-
-    </aside>
+    @include('pengelola.partials.sidebar')
 
 
     {{-- AREA UTAMA --}}
     <main class="admin-main">
 
         {{-- HEADER DASHBOARD --}}
-        <div class="admin-breadcrumb">
-            PENGELOLA WEBSITE / Dashboard
+        <div class="admin-topbar">
+            <button
+                type="button"
+                class="admin-sidebar-toggle"
+                data-admin-sidebar-toggle
+                aria-label="Tutup menu sidebar"
+                aria-controls="admin-sidebar"
+                aria-expanded="true"
+            >
+                <span class="admin-sidebar-toggle__icon" aria-hidden="true">&#9776;</span>
+                <span>Menu</span>
+            </button>
+
+            <div class="admin-breadcrumb">
+                PENGELOLA WEBSITE / Dashboard
+            </div>
         </div>
 
         <section class="admin-heading">

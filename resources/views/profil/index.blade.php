@@ -54,6 +54,8 @@
                         : asset('images/gkm/beranda-utama.webp') }}"
                     alt="Dokumentasi Yayasan Griya Kemandirian Masyarakat"
                     loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
                 >
             </div>
 
@@ -131,22 +133,29 @@
 
                 </article>
 
-                {{-- KARTU MISI --}}
-                @foreach ($daftarMisi as $index => $misi)
-                    <article class="profile-vision-card">
+                {{-- KARTU MISI (GABUNGAN) --}}
+                <article class="profile-vision-card profile-vision-card--mission">
 
-                        <span class="profile-vision-card__number">
-                            MISI {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                        </span>
+                    <span class="profile-vision-card__number">
+                        MISI KAMI
+                    </span>
 
-                        <h3>
-                            {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                        </h3>
+                    <h3>Langkah yang Kami Jalankan</h3>
 
-                        <p>{{ $misi }}</p>
+                    <ol class="profile-mission-list">
+                        @foreach ($daftarMisi as $index => $misi)
+                            <li>
+                                <span class="profile-mission-list__num">
+                                    {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
+                                </span>
+                                <span class="profile-mission-list__text">
+                                    {{ $misi }}
+                                </span>
+                            </li>
+                        @endforeach
+                    </ol>
 
-                    </article>
-                @endforeach
+                </article>
 
             </div>
 

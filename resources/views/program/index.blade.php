@@ -34,6 +34,7 @@
                                 src="{{ $program->foto_url }}"
                                 alt="{{ $program->nama_program }}"
                                 loading="lazy"
+                                decoding="async"
                             >
                         </div>
 

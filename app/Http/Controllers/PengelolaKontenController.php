@@ -7,6 +7,7 @@ use App\Models\Galeri;
 use App\Models\Program;
 use App\Models\ProfilYayasan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -18,10 +19,10 @@ class PengelolaKontenController extends Controller
 
     public function index()
     {
-        $berita = Berita::latest()->get();
-        $galeri = Galeri::latest()->get();
-        $program = Program::orderBy('urutan')->get();
-        $profil = ProfilYayasan::first();
+        $berita = Berita::select('id', 'judul', 'status', 'created_at')->latest()->get();
+        $galeri = Galeri::select('id', 'judul', 'status', 'created_at')->latest()->get();
+        $program = Program::select('id', 'nama_program', 'status', 'urutan')->orderBy('urutan')->get();
+        $profil = ProfilYayasan::select('id', 'nama_yayasan')->first();
 
         return view('pengelola.konten.index', compact(
             'berita',
@@ -107,6 +108,7 @@ class PengelolaKontenController extends Controller
             }
 
             Program::create($data);
+            Cache::forget('footer.programs.v2');
         }
 
         // PROFIL YAYASAN
@@ -241,6 +243,10 @@ class PengelolaKontenController extends Controller
 
         $konten->update($data);
 
+        if ($jenis === 'program') {
+            Cache::forget('footer.programs.v2');
+        }
+
         return redirect()
             ->route('pengelola.konten.index')
             ->with('success', 'Konten berhasil diperbarui.');
@@ -270,6 +276,10 @@ class PengelolaKontenController extends Controller
         // Hapus file gambar setelah record berhasil dihapus.
         if ($pathGambar) {
             Storage::disk('public')->delete($pathGambar);
+        }
+
+        if ($jenis === 'program') {
+            Cache::forget('footer.programs.v2');
         }
 
         return redirect()
